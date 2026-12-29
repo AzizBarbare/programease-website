@@ -4,6 +4,7 @@ import en from './content/en.json';
 import fr from './content/fr.json';
 import { Locale } from './core/locale';
 import { Demo } from './demos/demo';
+import { Book } from './sections/book';
 
 const keys = (value: unknown, path = ''): string[] =>
   value && typeof value === 'object' ? Object.entries(value).flatMap(([k, v]) => keys(v, `${path}.${k}`)) : [path];
@@ -50,5 +51,25 @@ describe('démos', () => {
     const { root, click, button } = await setup();
     await click(button('dis', fr.demo.dis.next));
     expect(root.querySelector('#panel-dis')!.textContent).toContain('24 jours');
+  });
+});
+
+describe('formulaire', () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  it("explique la limite d'envoi et garde le message saisi", async () => {
+    vi.stubGlobal('fetch', async () => new Response('{"success":false}', { status: 429 }));
+    await TestBed.inject(Locale).load('fr');
+    const fixture = TestBed.createComponent(Book);
+    await fixture.whenStable();
+    const root = fixture.nativeElement as HTMLElement;
+    const field = (id: string) => root.querySelector<HTMLInputElement>(`#${id}`)!;
+    for (const [id, value] of [['name', 'Test'], ['email', 'test@example.com'], ['message', 'Bonjour']]) {
+      field(id).value = value;
+      field(id).dispatchEvent(new Event('input'));
+    }
+    root.querySelector('form')!.dispatchEvent(new Event('submit', { cancelable: true }));
+    await vi.waitFor(() => expect(root.querySelector('[role=status]')!.textContent!.trim()).toBe(fr.cta.busy));
+    expect(field('message').value).toBe('Bonjour');
   });
 });

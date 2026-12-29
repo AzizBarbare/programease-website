@@ -279,7 +279,8 @@
     "ko": "La demande n'a pas pu être envoyée. Vérifiez votre connexion et réessayez.",
     "eName": "Indiquez votre nom.",
     "eEmail": "Indiquez une adresse e-mail valide, par exemple nom@entreprise.com.",
-    "eMsg": "Dites-nous en quelques mots ce dont vous avez besoin."
+    "eMsg": "Dites-nous en quelques mots ce dont vous avez besoin.",
+    "busy": "Trop de demandes envoyées pour le moment. Réessayez un peu plus tard."
   },
   "foot": {
     "line": "Le back-office en tant que service pour les programmes de paiement.",

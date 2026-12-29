@@ -279,7 +279,8 @@
     "ko": "The request could not be sent. Check your connection and try again.",
     "eName": "Enter your name.",
     "eEmail": "Enter a valid email address, such as name@company.com.",
-    "eMsg": "Tell us in a few words what you need."
+    "eMsg": "Tell us in a few words what you need.",
+    "busy": "Too many requests have been sent for now. Try again a little later."
   },
   "foot": {
     "line": "Back office as a service for payment programs.",

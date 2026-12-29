@@ -27,6 +27,8 @@ Les effets et la 3D s'arrêtent si le visiteur a demandé moins d'animations. Sa
 
 `server/public/contact.php` envoie la demande par SMTP (PHPMailer, PHP 8.1 ou plus). Les destinataires (`CONTACT_TO`, `CONTACT_CC`), les sites autorisés et le compte SMTP se règlent dans `server/.env`, sur le modèle de `.env.example`.
 
+Les envois sont limités par visiteur (5 en 10 minutes) et pour tout le site (100 en 24 heures) : `CONTACT_MAX_PER_IP`, `CONTACT_WINDOW_MINUTES` et `CONTACT_MAX_PER_DAY`. Au-delà, le visiteur est invité à réessayer plus tard.
+
 Sur l'hébergement PHP, seul `contact.php` va dans le dossier public ; `lib` et `.env` vont dans le dossier au-dessus :
 
 ```

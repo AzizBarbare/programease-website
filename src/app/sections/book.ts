@@ -5,7 +5,7 @@ import { Locale } from '../core/locale';
 import { Stage } from '../core/stage';
 import { Words } from '../ui/words';
 
-type Status = 'idle' | 'sending' | 'ok' | 'ko';
+type Status = 'idle' | 'sending' | 'ok' | 'ko' | 'busy';
 
 @Component({
   selector: 'app-book',
@@ -37,8 +37,8 @@ type Status = 'idle' | 'sending' | 'ok' | 'ko';
         <!-- Piège à robots : un visiteur ne le voit pas. -->
         <input class="pointer-events-none absolute size-px opacity-0" type="checkbox" tabindex="-1" autocomplete="off" aria-hidden="true" [formField]="request.robot">
         <button class="btn justify-self-start wide:col-span-2" type="submit" [disabled]="status() === 'sending'">{{ t().cta.send }}</button>
-        <p class="min-h-[1.6em] font-semibold wide:col-span-2" [class.text-honey]="status() === 'ko'" role="status">
-          @switch (status()) { @case ('sending') { {{ t().cta.sending }} } @case ('ok') { {{ t().cta.ok }} } @case ('ko') { {{ t().cta.ko }} } }
+        <p class="min-h-[1.6em] font-semibold wide:col-span-2" [class.text-honey]="status() === 'ko' || status() === 'busy'" role="status">
+          @switch (status()) { @case ('sending') { {{ t().cta.sending }} } @case ('ok') { {{ t().cta.ok }} } @case ('ko') { {{ t().cta.ko }} } @case ('busy') { {{ t().cta.busy }} } }
         </p>
       </form>
     </div>
@@ -75,6 +75,10 @@ export class Book {
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ name, email: from, company, message }),
         });
+        if (response.status === 429) {
+          this.status.set('busy');
+          return;
+        }
         if (!((await response.json()) as { success?: boolean }).success) throw new Error('rejected');
         this.status.set('ok');
         this.stage.cheer();

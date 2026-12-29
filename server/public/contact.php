@@ -22,16 +22,15 @@ function reply(int $status, bool $success = false): never
     exit(json_encode(['success' => $success]));
 }
 
-/** Au plus 5 demandes par adresse IP en 10 minutes. */
-function tooMany(string $ip): bool
+/** Vrai si `$key` a déjà atteint `$max` demandes sur les `$seconds` dernières secondes ; sinon compte celle-ci. */
+function tooMany(string $key, int $max, int $seconds): bool
 {
-    // shortcut: derrière un proxy, tous les visiteurs partagent son IP ; lire alors l'en-tête posé par ce proxy.
-    $file = fopen(sys_get_temp_dir() . '/programease-contact-' . hash('sha256', $ip), 'c+');
+    $file = fopen(sys_get_temp_dir() . '/programease-contact-' . hash('sha256', $key), 'c+');
     if (!$file || !flock($file, LOCK_EX)) {
         throw new RuntimeException('limite de débit indisponible');
     }
-    $recent = array_filter(explode(',', (string) stream_get_contents($file)), fn ($t) => (int) $t > time() - 600);
-    $blocked = count($recent) >= 5;
+    $recent = array_filter(explode(',', (string) stream_get_contents($file)), fn ($t) => (int) $t > time() - $seconds);
+    $blocked = count($recent) >= $max;
     if (!$blocked) {
         $recent[] = time();
         ftruncate($file, 0);
@@ -92,7 +91,11 @@ try {
         || strlen($email) > 254 || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
         reply(422);
     }
-    if (tooMany($_SERVER['REMOTE_ADDR'] ?? '')) {
+    // Une limite absente ou invalide reprend sa valeur par défaut : elle ne peut pas être coupée par oubli.
+    $limit = fn (string $key, int $default): int => (int) $env($key) > 0 ? (int) $env($key) : $default;
+    $ip = $_SERVER[$env('CONTACT_IP_KEY') ?: 'REMOTE_ADDR'] ?? $_SERVER['REMOTE_ADDR'] ?? '';
+    if (tooMany("ip $ip", $limit('CONTACT_MAX_PER_IP', 5), $limit('CONTACT_WINDOW_MINUTES', 10) * 60)
+        || tooMany('total', $limit('CONTACT_MAX_PER_DAY', 100), 86400)) {
         reply(429);
     }
 
