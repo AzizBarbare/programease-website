@@ -1,0 +1,288 @@
+{
+  "lang": "fr",
+  "dir": "ltr",
+  "path": "/fr/",
+  "name": "Français",
+  "meta": {
+    "title": "ProgramEase | Nous gérons votre back-office monétique",
+    "desc": "ProgramEase rapproche les transactions, gère les litiges, prépare les rapports réglementaires et suit les incidents de vos programmes de cartes. La plateforme et l'équipe qui l'opère, en un seul abonnement."
+  },
+  "nav": {
+    "how": "Fonctionnement",
+    "demo": "Démo interactive",
+    "weeks": "Quatre semaines",
+    "book": "Réserver une démo",
+    "skip": "Aller au contenu",
+    "langs": "Langue",
+    "main": "Navigation principale",
+    "steps": "Étapes"
+  },
+  "hero": {
+    "title": "Nous gérons votre back-office.",
+    "sub": "ProgramEase rapproche vos transactions, gère vos litiges, prépare vos rapports réglementaires et suit vos incidents. Vous avez la plateforme et l'équipe qui l'opère.",
+    "see": "Essayer les modules",
+    "facts": [
+      [
+        "10+",
+        "programmes activés"
+      ],
+      [
+        "40 M+",
+        "transactions traitées par jour"
+      ],
+      [
+        "99,97 %",
+        "de disponibilité (SLA)"
+      ]
+    ]
+  },
+  "cracks": {
+    "title": "Vos transactions arrivent en morceaux.",
+    "sub": "Fichiers des réseaux, fichiers du processeur, litiges, relevés : chacun a son format et son échéance. Quand ils ne concordent pas, les écarts vous coûtent.",
+    "items": [
+      [
+        "Coûts élevés",
+        "Les dépenses d'exploitation augmentent plus vite que vos marges."
+      ],
+      [
+        "Risque de conformité",
+        "Les règles changent, et chaque déclaration manquée expose à des pénalités."
+      ],
+      [
+        "Silos de données",
+        "Des systèmes qui ne se parlent pas, sans source unique de vérité."
+      ],
+      [
+        "Traitement lent",
+        "Des rapprochements et des litiges qui durent des semaines."
+      ]
+    ]
+  },
+  "steps": [
+    {
+      "title": "L'onboarding ouvre la porte",
+      "text": "Les documents KYC et les données du contrat entrent. Un workflow les vérifie et les transforme en une configuration programme et marchands prête à l'emploi.",
+      "in": "Documents KYC, données du contrat",
+      "out": "Configuration programme et marchands"
+    },
+    {
+      "title": "Les fichiers deviennent des transactions",
+      "text": "Les fichiers DMS, LIS, CTF et ITF arrivent par une passerelle sécurisée. Nous les contrôlons, les lisons et les ramenons à une structure commune.",
+      "in": "Fichiers DMS, LIS, CTF et ITF",
+      "out": "Transactions structurées"
+    },
+    {
+      "title": "Deux registres n'en font plus qu'un",
+      "text": "ReconciliEase compare chaque source ligne à ligne. Ce qui concorde est soldé. Ce qui diffère ressort, avec la raison de l'écart.",
+      "in": "Transactions de toutes les sources",
+      "out": "Registres rapprochés et exceptions"
+    },
+    {
+      "title": "Les litiges trouvent la sortie",
+      "text": "DisputEase suit chaque rétrofacturation dans les procédures Mastercard, Visa et Amex, étape par étape et avant chaque échéance.",
+      "in": "Rétrofacturations et réclamations pour fraude",
+      "out": "Litiges résolus"
+    }
+  ],
+  "io": {
+    "in": "Entrée",
+    "out": "Sortie"
+  },
+  "demo": {
+    "title": "Essayez les modules",
+    "sub": "Choisissez un module et manipulez-le. Ce sont des illustrations simplifiées, avec des données d'exemple.",
+    "replay": "Rejouer",
+    "tabs": "Modules",
+    "rec": {
+      "name": "ReconciliEase",
+      "lead": "Protégez vos revenus grâce au rapprochement automatisé.",
+      "left": "Fichier processeur",
+      "right": "Compensation réseau",
+      "run": "Rapprochement en cours",
+      "done": "5 lignes rapprochées, 1 exception",
+      "why": "Écart de montant de 50,00",
+      "open": "Ouvrir un ticket"
+    },
+    "dis": {
+      "name": "DisputEase",
+      "lead": "Chaque litige suivi, de la réclamation à la décision.",
+      "case": "Rétrofacturation, marchandise non reçue",
+      "amount": "Montant contesté",
+      "deadline": "Temps restant pour répondre",
+      "days": "jours",
+      "stages": [
+        "Réclamation reçue",
+        "Preuves réunies",
+        "Réponse envoyée",
+        "Décision : gagné"
+      ],
+      "notes": [
+        "La rétrofacturation est lue dans le fichier du réseau et un dossier est ouvert.",
+        "La preuve de livraison et la trace d'autorisation sont jointes.",
+        "La réponse part au réseau avant l'échéance.",
+        "Le montant est recrédité et le dossier est clos."
+      ],
+      "next": "Étape suivante",
+      "again": "Recommencer"
+    },
+    "rep": {
+      "name": "ReportEase",
+      "lead": "Les rapports réglementaires et réseaux, remplis à partir de vos données.",
+      "pick": "Rapport",
+      "kinds": [
+        "Rapport trimestriel Mastercard",
+        "Certificat d'exploitation Visa",
+        "État de la banque centrale"
+      ],
+      "rows": [
+        "Achats",
+        "Retraits d'espèces",
+        "Remboursements",
+        "Cartes en circulation"
+      ],
+      "cols": [
+        "Ligne",
+        "Nombre",
+        "Montant (MAD)"
+      ],
+      "checks": [
+        "Totaux conformes au registre",
+        "Aucune ligne vide",
+        "Période précédente comparée"
+      ],
+      "ready": "Prêt pour relecture"
+    },
+    "das": {
+      "name": "DashEase",
+      "lead": "Votre activité en direct, au même endroit.",
+      "auth": "Autorisations acceptées aujourd'hui",
+      "rate": "Taux d'acceptation",
+      "channels": [
+        "Point de vente",
+        "E-commerce",
+        "GAB"
+      ],
+      "chart": "Autorisations acceptées par heure"
+    },
+    "tic": {
+      "name": "TicketEase",
+      "lead": "Des incidents et des SLA que personne ne perd de vue.",
+      "title": "Écart de montant, ligne 4",
+      "from": "Ouvert depuis ReconciliEase",
+      "sla": "Part du SLA consommée",
+      "who": [
+        "Non attribué",
+        "Attribué à l'équipe rapprochement",
+        "Résolu dans le SLA"
+      ],
+      "act": [
+        "Attribuer",
+        "Marquer comme résolu",
+        "Rouvrir"
+      ]
+    }
+  },
+  "more": {
+    "title": "Et autour",
+    "items": [
+      [
+        "AccountEase",
+        "Suivre la comptabilité et les positions de change."
+      ],
+      [
+        "MonitorEase",
+        "Surveiller les chargements de données, les tendances et les alertes."
+      ],
+      [
+        "ParametEase",
+        "Gérer les utilisateurs, les notifications et les connexions."
+      ],
+      [
+        "Portail marchand",
+        "Chaque marchand consulte ses transactions, ses versements et ses litiges."
+      ]
+    ]
+  },
+  "diff": {
+    "title": "Arrêtez d'acheter des logiciels. Achetez des résultats.",
+    "a": "Logiciel classique",
+    "b": "ProgramEase",
+    "rows": [
+      [
+        "Équipe",
+        "Vous recrutez les experts",
+        "Nous apportons les experts"
+      ],
+      [
+        "Fournisseurs",
+        "Vous les gérez",
+        "Nous les gérons"
+      ],
+      [
+        "Intégrations",
+        "Vous les développez",
+        "Nous les développons et les maintenons"
+      ],
+      [
+        "Conformité",
+        "Vous suivez chaque évolution",
+        "Nous suivons les évolutions avec vous"
+      ],
+      [
+        "Prix",
+        "Licence élevée au départ",
+        "Abonnement mensuel prévisible"
+      ],
+      [
+        "Mise en service",
+        "6 à 12 mois",
+        "4 semaines"
+      ]
+    ],
+    "who": "Conçu pour les émetteurs, les acquéreurs, les sponsors BIN et les gestionnaires de programme."
+  },
+  "weeks": {
+    "title": "En place en quatre semaines",
+    "items": [
+      [
+        "Semaine 1",
+        "Lancement",
+        "Session de découverte, audit des données et feuille de route finale."
+      ],
+      [
+        "Semaines 2 et 3",
+        "Configuration",
+        "Systèmes connectés, modules paramétrés, workflows configurés."
+      ],
+      [
+        "Semaine 4",
+        "Mise en service",
+        "Déploiement complet, formation des équipes et support rapproché."
+      ],
+      [
+        "En continu",
+        "Optimisation",
+        "Surveillance, amélioration continue et support jour et nuit."
+      ]
+    ]
+  },
+  "cta": {
+    "title": "Voyez-le sur vos propres processus",
+    "sub": "Dites-nous ce qui ralentit votre back-office. Nous vous recontactons pour planifier une démo personnalisée.",
+    "name": "Nom complet",
+    "email": "E-mail professionnel",
+    "company": "Entreprise (facultatif)",
+    "msg": "De quoi souhaitez-vous parler ?",
+    "send": "Réserver une démo",
+    "sending": "Envoi en cours",
+    "ok": "Demande envoyée. Nous répondrons à l'adresse indiquée.",
+    "ko": "La demande n'a pas pu être envoyée. Vérifiez votre connexion et réessayez.",
+    "eName": "Indiquez votre nom.",
+    "eEmail": "Indiquez une adresse e-mail valide, par exemple nom@entreprise.com.",
+    "eMsg": "Dites-nous en quelques mots ce dont vous avez besoin."
+  },
+  "foot": {
+    "line": "Le back-office en tant que service pour les programmes de paiement.",
+    "rights": "Tous droits réservés."
+  }
+}

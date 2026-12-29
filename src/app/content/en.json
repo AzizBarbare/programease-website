@@ -1,0 +1,288 @@
+{
+  "lang": "en",
+  "dir": "ltr",
+  "path": "/",
+  "name": "English",
+  "meta": {
+    "title": "ProgramEase | We run your payment back office",
+    "desc": "ProgramEase reconciles, manages disputes, prepares regulatory reports and tracks incidents for card programs. The platform and the team that operates it, in one subscription."
+  },
+  "nav": {
+    "how": "How it works",
+    "demo": "Live demo",
+    "weeks": "Four weeks",
+    "book": "Book a demo",
+    "skip": "Skip to content",
+    "langs": "Language",
+    "main": "Main navigation",
+    "steps": "Steps"
+  },
+  "hero": {
+    "title": "We run your back office.",
+    "sub": "ProgramEase reconciles your transactions, manages your disputes, prepares your regulatory reports and tracks your incidents. You get the platform and the team that operates it.",
+    "see": "Try the modules",
+    "facts": [
+      [
+        "10+",
+        "programs onboarded"
+      ],
+      [
+        "40M+",
+        "transactions processed a day"
+      ],
+      [
+        "99.97%",
+        "availability SLA"
+      ]
+    ]
+  },
+  "cracks": {
+    "title": "Your transactions arrive in pieces.",
+    "sub": "Scheme files, processor files, disputes, statements: each has its own format and its own deadline. When they don't line up, the gaps cost you.",
+    "items": [
+      [
+        "High costs",
+        "Operating expenses grow faster than your margins."
+      ],
+      [
+        "Compliance risk",
+        "The rules change, and penalties follow missed filings."
+      ],
+      [
+        "Data silos",
+        "Systems that don't talk, and no single source of truth."
+      ],
+      [
+        "Slow handling",
+        "Reconciliation and disputes that drag on for weeks."
+      ]
+    ]
+  },
+  "steps": [
+    {
+      "title": "Onboarding opens the gate",
+      "text": "KYC documents and contract data come in. A workflow checks them and turns them into a program and merchant setup that is ready to use.",
+      "in": "KYC documents, contract data",
+      "out": "Program and merchant configuration"
+    },
+    {
+      "title": "Files become transactions",
+      "text": "DMS, LIS, CTF and ITF files arrive through a secure gateway. We check them, read them and bring them into one common structure.",
+      "in": "DMS, LIS, CTF and ITF files",
+      "out": "Structured transactions"
+    },
+    {
+      "title": "Two ledgers become one",
+      "text": "ReconciliEase compares every source line by line. What agrees is closed. What doesn't stands out, with the reason why.",
+      "in": "Transactions from every source",
+      "out": "Reconciled ledgers and exceptions"
+    },
+    {
+      "title": "Disputes find their way out",
+      "text": "DisputEase follows each chargeback through the Mastercard, Visa and Amex procedures, step by step and before each deadline.",
+      "in": "Chargebacks and fraud claims",
+      "out": "Resolved disputes"
+    }
+  ],
+  "io": {
+    "in": "In",
+    "out": "Out"
+  },
+  "demo": {
+    "title": "Try the modules",
+    "sub": "Pick a module and use it. These are simplified illustrations with sample data.",
+    "replay": "Replay",
+    "tabs": "Modules",
+    "rec": {
+      "name": "ReconciliEase",
+      "lead": "Protect revenue with automated reconciliation.",
+      "left": "Processor file",
+      "right": "Scheme clearing",
+      "run": "Matching lines",
+      "done": "5 lines matched, 1 exception",
+      "why": "Amount differs by 50.00",
+      "open": "Open a ticket"
+    },
+    "dis": {
+      "name": "DisputEase",
+      "lead": "Every dispute followed from claim to decision.",
+      "case": "Chargeback, goods not received",
+      "amount": "Disputed amount",
+      "deadline": "Time left to respond",
+      "days": "days",
+      "stages": [
+        "Claim received",
+        "Evidence collected",
+        "Response sent",
+        "Decision: won"
+      ],
+      "notes": [
+        "The chargeback is read from the scheme file and a case is opened.",
+        "Proof of delivery and the authorization record are attached.",
+        "The response goes to the scheme before the deadline.",
+        "The amount is credited back and the case is closed."
+      ],
+      "next": "Next step",
+      "again": "Start again"
+    },
+    "rep": {
+      "name": "ReportEase",
+      "lead": "Regulatory and scheme reports, filled from your data.",
+      "pick": "Report",
+      "kinds": [
+        "Mastercard quarterly report",
+        "Visa operating certificate",
+        "Central bank return"
+      ],
+      "rows": [
+        "Purchases",
+        "Cash withdrawals",
+        "Refunds",
+        "Cards in circulation"
+      ],
+      "cols": [
+        "Line",
+        "Count",
+        "Amount (MAD)"
+      ],
+      "checks": [
+        "Totals agree with the ledger",
+        "No line left empty",
+        "Previous period compared"
+      ],
+      "ready": "Ready for review"
+    },
+    "das": {
+      "name": "DashEase",
+      "lead": "Your activity, live, in one place.",
+      "auth": "Approved authorizations today",
+      "rate": "Approval rate",
+      "channels": [
+        "Point of sale",
+        "E-commerce",
+        "ATM"
+      ],
+      "chart": "Approved authorizations by hour"
+    },
+    "tic": {
+      "name": "TicketEase",
+      "lead": "Incidents and SLAs that nobody loses track of.",
+      "title": "Amount mismatch on line 4",
+      "from": "Opened from ReconciliEase",
+      "sla": "SLA time used",
+      "who": [
+        "Unassigned",
+        "Assigned to the reconciliation team",
+        "Resolved within SLA"
+      ],
+      "act": [
+        "Assign",
+        "Mark as resolved",
+        "Reopen"
+      ]
+    }
+  },
+  "more": {
+    "title": "And around them",
+    "items": [
+      [
+        "AccountEase",
+        "Follow accounting and foreign-exchange positions."
+      ],
+      [
+        "MonitorEase",
+        "Watch data loads, trends and alerts."
+      ],
+      [
+        "ParametEase",
+        "Manage users, notifications and connections."
+      ],
+      [
+        "Merchant portal",
+        "Merchants check their own transactions, payouts and disputes."
+      ]
+    ]
+  },
+  "diff": {
+    "title": "Stop buying software. Start buying results.",
+    "a": "Typical software",
+    "b": "ProgramEase",
+    "rows": [
+      [
+        "Team",
+        "You hire the experts",
+        "We bring the experts"
+      ],
+      [
+        "Vendors",
+        "You manage them",
+        "We manage them"
+      ],
+      [
+        "Integrations",
+        "You build them",
+        "We build and maintain them"
+      ],
+      [
+        "Compliance",
+        "You follow every change",
+        "We follow the changes with you"
+      ],
+      [
+        "Price",
+        "High upfront license",
+        "Predictable monthly subscription"
+      ],
+      [
+        "Go-live",
+        "6 to 12 months",
+        "4 weeks"
+      ]
+    ],
+    "who": "Built for issuers, acquirers, BIN sponsors and program managers."
+  },
+  "weeks": {
+    "title": "In place in four weeks",
+    "items": [
+      [
+        "Week 1",
+        "Kick-off",
+        "Discovery session, data audit and a final roadmap."
+      ],
+      [
+        "Weeks 2 and 3",
+        "Configuration",
+        "Systems connected, modules set up, workflows configured."
+      ],
+      [
+        "Week 4",
+        "Go-live",
+        "Full deployment, team training and close support."
+      ],
+      [
+        "Ongoing",
+        "Optimization",
+        "Monitoring, continuous improvement and support around the clock."
+      ]
+    ]
+  },
+  "cta": {
+    "title": "See it on your own processes",
+    "sub": "Tell us what slows your back office down. We'll come back to you to schedule a personal demo.",
+    "name": "Full name",
+    "email": "Work email",
+    "company": "Company (optional)",
+    "msg": "What would you like to discuss?",
+    "send": "Book a demo",
+    "sending": "Sending",
+    "ok": "Request sent. We'll reply to the address you gave.",
+    "ko": "The request could not be sent. Check your connection and try again.",
+    "eName": "Enter your name.",
+    "eEmail": "Enter a valid email address, such as name@company.com.",
+    "eMsg": "Tell us in a few words what you need."
+  },
+  "foot": {
+    "line": "Back office as a service for payment programs.",
+    "rights": "All rights reserved."
+  }
+}
