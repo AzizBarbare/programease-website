@@ -3,7 +3,6 @@ import { createTransport } from 'nodemailer';
 /** Reçoit le formulaire de démo et l'envoie par e-mail (Cloudflare Pages Functions, adresse `/contact`). */
 
 interface Env {
-  DB: { prepare(sql: string): Statement; batch(statements: Statement[]): Promise<{ meta: { changes: number } }[]> };
   CONTACT_TO: string;
   CONTACT_CC?: string;
   CONTACT_FROM: string;
@@ -15,7 +14,6 @@ interface Env {
   CONTACT_WINDOW_MINUTES?: string;
   CONTACT_MAX_PER_DAY?: string;
 }
-interface Statement { bind(...values: unknown[]): Statement }
 
 const DAY = 86_400;
 const reply = (status: number, success = false) =>
@@ -24,19 +22,32 @@ const reply = (status: number, success = false) =>
 /** Une limite absente ou invalide reprend sa valeur par défaut : elle ne peut pas être coupée par oubli. */
 const limit = (value: string | undefined, fallback: number) => (Number(value) > 0 ? Number(value) : fallback);
 
-/** Compte la demande si le visiteur et le site sont sous leurs limites. Une seule requête SQL : une rafale ne passe pas. */
+/** Heures des derniers envois, par compteur. */
+const memory = new Map<string, number[]>();
+
+/**
+ * Compte la demande si le visiteur et le site sont sous leurs limites, sans base de données.
+ * shortcut: chaque centre Cloudflare compte de son côté ; passer à D1 ou à Turnstile si des robots en profitent.
+ */
 async function allowed(env: Env, ip: string): Promise<boolean> {
-  const now = Math.floor(Date.now() / 1000);
-  const span = limit(env.CONTACT_WINDOW_MINUTES, 10) * 60;
-  const results = await env.DB.batch([
-    env.DB.prepare('CREATE TABLE IF NOT EXISTS sends (ip TEXT NOT NULL, at INTEGER NOT NULL)'),
-    env.DB.prepare('DELETE FROM sends WHERE at <= ?').bind(now - Math.max(DAY, span)),
-    env.DB.prepare(
-      `INSERT INTO sends (ip, at) SELECT ?1, ?2
-       WHERE (SELECT COUNT(*) FROM sends WHERE ip = ?1 AND at > ?3) < ?4 AND (SELECT COUNT(*) FROM sends WHERE at > ?5) < ?6`,
-    ).bind(ip, now, now - span, limit(env.CONTACT_MAX_PER_IP, 5), now - DAY, limit(env.CONTACT_MAX_PER_DAY, 100)),
-  ]);
-  return results[2].meta.changes === 1;
+  const cache = await caches.open('contact');
+  const counters = [
+    { url: `https://contact.invalid/ip/${encodeURIComponent(ip)}`, max: limit(env.CONTACT_MAX_PER_IP, 5), seconds: limit(env.CONTACT_WINDOW_MINUTES, 10) * 60 },
+    { url: 'https://contact.invalid/total', max: limit(env.CONTACT_MAX_PER_DAY, 100), seconds: DAY },
+  ];
+  const cached = await Promise.all(counters.map(async ({ url }) => ((await (await cache.match(url))?.json()) ?? []) as number[]));
+  // Aucune attente entre la lecture de `memory` et son écriture : une rafale ne passe pas.
+  const now = Date.now();
+  const recent = counters.map(({ url, seconds }, i) => [...new Set([...cached[i], ...(memory.get(url) ?? [])])].filter((at) => at > now - seconds * 1000));
+  if (recent.some((times, i) => times.length >= counters[i].max)) return false;
+  // La décimale distingue deux envois de la même milliseconde.
+  const at = now + Math.random();
+  await Promise.all(counters.map(({ url, seconds }, i) => {
+    const times = [...recent[i], at];
+    memory.set(url, times);
+    return cache.put(url, Response.json(times, { headers: { 'Cache-Control': `max-age=${seconds}` } }));
+  }));
+  return true;
 }
 
 export async function onRequestPost({ request, env }: { request: Request; env: Env }): Promise<Response> {

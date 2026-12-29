@@ -3,9 +3,3 @@ compatibility_date = "2026-07-23"
 compatibility_flags = ["nodejs_compat"]
 
 pages_build_output_dir = "dist/website/browser"
-
-# Compteur des envois du formulaire (limites par visiteur et par jour).
-[[d1_databases]]
-binding = "DB"
-database_name = "programease-contact"
-database_id = "A_REMPLACER"

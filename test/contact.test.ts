@@ -1,13 +1,13 @@
 import assert from 'node:assert/strict';
-import { DatabaseSync } from 'node:sqlite';
 import { test } from 'node:test';
 import { onRequestPost } from '../functions/contact.ts';
 
-/** D1 imité avec SQLite ; aucun serveur mail n'écoute : une demande acceptée finit donc en 500. */
+const store = new Map<string, Response>();
+Object.assign(globalThis, { caches: { open: async () => ({ match: async (url: string) => store.get(url)?.clone(), put: async (url: string, response: Response) => void store.set(url, response) }) } });
+
+/** Cache Cloudflare imité ; aucun serveur mail n'écoute : une demande acceptée finit donc en 500. */
 function setup(vars = {}) {
-  const db = new DatabaseSync(':memory:');
-  const prepare = (sql: string, values: unknown[] = []) => ({ bind: (...v: unknown[]) => prepare(sql, v), run: () => ({ meta: { changes: Number(db.prepare(sql).run(...(values as string[])).changes) } }) });
-  const env = { DB: { prepare, batch: async (list: { run(): unknown }[]) => list.map((s) => s.run()) }, CONTACT_TO: 'a@example.com', CONTACT_FROM: 'b@example.com', SMTP_HOST: '127.0.0.1', SMTP_PORT: '1', ...vars };
+  const env = { CONTACT_TO: 'a@example.com', CONTACT_FROM: 'b@example.com', SMTP_HOST: '127.0.0.1', SMTP_PORT: '1', ...vars };
   return async (body: unknown, ip = '1.1.1.1', origin = 'https://site.test') =>
     (await onRequestPost({ env: env as never, request: new Request('https://site.test/contact', { method: 'POST', headers: { Origin: origin, 'Content-Type': 'application/json', 'CF-Connecting-IP': ip }, body: JSON.stringify(body) }) })).status;
 }
@@ -21,9 +21,8 @@ test('refuse un autre site et les données invalides', async () => {
   assert.equal(await send({ robot: true }), 200);
 });
 
-test('limite par visiteur, puis pour tout le site', async () => {
+test('limite par visiteur, puis pour tout le site, même en rafale', async () => {
   const send = setup({ CONTACT_MAX_PER_IP: '2', CONTACT_MAX_PER_DAY: '3', CONTACT_WINDOW_MINUTES: 'abc' });
-  const codes = [];
-  for (const ip of ['A', 'A', 'A', 'B', 'B']) codes.push(await send(good, ip));
+  const codes = await Promise.all(['A', 'A', 'A', 'B', 'B'].map((ip) => send(good, ip)));
   assert.deepEqual(codes, [500, 500, 429, 500, 429]);
 });

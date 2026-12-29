@@ -33,6 +33,6 @@ Le site est publié par Cloudflare Pages à chaque push sur `master` (commande `
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD` | compte d'envoi ; port 465 (TLS direct) ou 587 (STARTTLS) |
 | `CONTACT_MAX_PER_IP`, `CONTACT_WINDOW_MINUTES`, `CONTACT_MAX_PER_DAY` | limites, facultatives : 5 par visiteur en 10 minutes, 100 par jour pour le site |
 
-Les envois sont comptés dans la base D1 `programease-contact` (adresse IP et heure, effacées au premier envoi suivant 24 heures).
+Les envois sont comptés en mémoire et dans le cache de Cloudflare, sans base de données. Chaque centre Cloudflare compte de son côté : la limite est donc approximative.
 
 En local, mettre ces réglages dans `.dev.vars` (ignoré par git), puis `pnpm build` et `pnpm dlx wrangler pages dev`. Avec les vrais réglages, les e-mails partent vraiment.
