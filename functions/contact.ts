@@ -8,16 +8,16 @@ interface Env {
   CONTACT_FROM: string;
   SMTP_HOST: string;
   SMTP_PORT: string;
-  SMTP_USER?: string;
-  SMTP_PASSWORD?: string;
+  SMTP_USER: string;
+  SMTP_PASSWORD: string;
   CONTACT_MAX_PER_IP?: string;
   CONTACT_WINDOW_MINUTES?: string;
   CONTACT_MAX_PER_DAY?: string;
 }
 
 const DAY = 86_400;
-const reply = (status: number, success = false) =>
-  Response.json({ success }, { status, headers: { 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' } });
+const reply = (status: number, success = false, error?: string) =>
+  Response.json({ success, error }, { status, headers: { 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' } });
 
 /** Une limite absente ou invalide reprend sa valeur par défaut : elle ne peut pas être coupée par oubli. */
 const limit = (value: string | undefined, fallback: number) => (Number(value) > 0 ? Number(value) : fallback);
@@ -77,10 +77,12 @@ export async function onRequestPost({ request, env }: { request: Request; env: E
       || email.length > 254 || !/^[^\s@<>"(),:;]+@[^\s@<>"(),:;]+\.[a-z0-9-]{2,}$/i.test(email)) return reply(422);
     if (!(await allowed(env, request.headers.get('CF-Connecting-IP') ?? ''))) return reply(429);
 
+    const missing = (['CONTACT_TO', 'CONTACT_FROM', 'SMTP_HOST', 'SMTP_PORT', 'SMTP_USER', 'SMTP_PASSWORD'] as const).filter((key) => !env[key]);
+    if (missing.length) throw Object.assign(new Error('variables absentes'), { code: `ECONFIG ${missing.join(' ')}` });
     const port = Number(env.SMTP_PORT);
     const transport = createTransport({
       host: env.SMTP_HOST, port, secure: port === 465, connectionTimeout: 15_000, greetingTimeout: 15_000, socketTimeout: 15_000,
-      ...(env.SMTP_USER && { requireTLS: port !== 465, auth: { user: env.SMTP_USER, pass: env.SMTP_PASSWORD } }),
+      requireTLS: port !== 465, auth: { user: env.SMTP_USER, pass: env.SMTP_PASSWORD },
     });
     await transport.sendMail({
       from: { name: 'Site ProgramEase', address: env.CONTACT_FROM },
@@ -92,8 +94,8 @@ export async function onRequestPost({ request, env }: { request: Request; env: E
     });
     return reply(200, true);
   } catch (error) {
-    // Le détail reste dans le journal Cloudflare.
+    // Le détail reste dans le journal Cloudflare ; la réponse ne donne que le code (ECONFIG, EDNS, EAUTH...).
     console.error('contact :', error instanceof Error ? error.message : error);
-    return reply(500);
+    return reply(500, false, String((error as { code?: unknown })?.code ?? 'EUNKNOWN'));
   }
 }

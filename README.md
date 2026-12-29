@@ -35,4 +35,4 @@ Le site est publié par Cloudflare Pages à chaque push sur `master` (commande `
 
 Les envois sont comptés en mémoire et dans le cache de Cloudflare, sans base de données. Chaque centre Cloudflare compte de son côté : la limite est donc approximative.
 
-En local, mettre ces réglages dans `.dev.vars` (ignoré par git), puis `pnpm build` et `pnpm dlx wrangler pages dev`. Avec les vrais réglages, les e-mails partent vraiment.
+Un secret modifié ne s'applique qu'au déploiement suivant. En cas d'échec, la réponse de `/contact` donne un code : `ECONFIG` (variables absentes, nommées), `EDNS` (mauvais `SMTP_HOST`), `EAUTH` (mauvais identifiants).

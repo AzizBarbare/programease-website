@@ -7,7 +7,7 @@ Object.assign(globalThis, { caches: { open: async () => ({ match: async (url: st
 
 /** Cache Cloudflare imité ; aucun serveur mail n'écoute : une demande acceptée finit donc en 500. */
 function setup(vars = {}) {
-  const env = { CONTACT_TO: 'a@example.com', CONTACT_FROM: 'b@example.com', SMTP_HOST: '127.0.0.1', SMTP_PORT: '1', ...vars };
+  const env = { CONTACT_TO: 'a@example.com', CONTACT_FROM: 'b@example.com', SMTP_HOST: '127.0.0.1', SMTP_PORT: '1', SMTP_USER: 'u', SMTP_PASSWORD: 'p', ...vars };
   return async (body: unknown, ip = '1.1.1.1', origin = 'https://site.test') =>
     (await onRequestPost({ env: env as never, request: new Request('https://site.test/contact', { method: 'POST', headers: { Origin: origin, 'Content-Type': 'application/json', 'CF-Connecting-IP': ip }, body: JSON.stringify(body) }) })).status;
 }
