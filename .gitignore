@@ -45,3 +45,5 @@ Thumbs.db
 
 # Réglages et mot de passe SMTP
 /server/.env
+.dev.vars
+.wrangler/

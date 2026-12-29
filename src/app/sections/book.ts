@@ -1,6 +1,5 @@
 import { Component, inject, signal } from '@angular/core';
 import { email, form, FormField, required, submit } from '@angular/forms/signals';
-import { environment } from '../../environments/environment';
 import { Locale } from '../core/locale';
 import { Stage } from '../core/stage';
 import { Words } from '../ui/words';
@@ -70,7 +69,7 @@ export class Book {
     await submit(this.request, async () => {
       this.status.set('sending');
       try {
-        const response = await fetch(environment.contactUrl, {
+        const response = await fetch('/contact', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ name, email: from, company, message }),

@@ -16,27 +16,23 @@ pnpm build    # site statique dans dist/website/browser
 | `src/app/core/scene.ts` | cube 3D ; chaque section choisit sa forme avec `data-form` |
 | `src/app/core/stage.ts` | effets de défilement, réunis dans `effects()` |
 | `src/app/demos/` | démos interactives (données fictives) |
-| `src/environments/` | adresse du site et de la page PHP du formulaire |
-| `server/` | page PHP qui envoie le formulaire par e-mail |
+| `functions/contact.ts` | envoi du formulaire par e-mail (fonction Cloudflare) |
 
 Les effets et la 3D s'arrêtent si le visiteur a demandé moins d'animations. Sans WebGL ou sans JavaScript, le texte reste lisible.
 
-`dist/website/browser` se dépose tel quel sur un hébergement statique, à la racine du domaine.
+Le site est publié par Cloudflare Pages à chaque push sur `master` (commande `pnpm build`, réglages dans `wrangler.toml`).
 
 ## Formulaire de démo
 
-`server/public/contact.php` envoie la demande par SMTP (PHPMailer, PHP 8.1 ou plus). Les destinataires (`CONTACT_TO`, `CONTACT_CC`), les sites autorisés et le compte SMTP se règlent dans `server/.env`, sur le modèle de `.env.example`.
+`functions/contact.ts` répond à l'adresse `/contact` et envoie la demande par SMTP. Réglages dans Cloudflare, section « Variables et secrets », tous de type **Secret** :
 
-Les envois sont limités par visiteur (5 en 10 minutes) et pour tout le site (100 en 24 heures) : `CONTACT_MAX_PER_IP`, `CONTACT_WINDOW_MINUTES` et `CONTACT_MAX_PER_DAY`. Au-delà, le visiteur est invité à réessayer plus tard.
+| Nom | Rôle |
+| --- | --- |
+| `CONTACT_TO`, `CONTACT_CC` | destinataires ; séparer plusieurs adresses par une virgule |
+| `CONTACT_FROM` | expéditeur, une adresse que le compte SMTP a le droit d'utiliser |
+| `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD` | compte d'envoi ; port 465 (TLS direct) ou 587 (STARTTLS) |
+| `CONTACT_MAX_PER_IP`, `CONTACT_WINDOW_MINUTES`, `CONTACT_MAX_PER_DAY` | limites, facultatives : 5 par visiteur en 10 minutes, 100 par jour pour le site |
 
-Sur l'hébergement PHP, seul `contact.php` va dans le dossier public ; `lib` et `.env` vont dans le dossier au-dessus :
+Les envois sont comptés dans la base D1 `programease-contact` (adresse IP et heure, effacées au premier envoi suivant 24 heures).
 
-```
-.env
-lib/PHPMailer/
-public_html/contact.php
-```
-
-Si le site et la page PHP sont sur deux serveurs, mettre l'adresse complète de la page dans `contactUrl` (`environment.prod.ts`) et celle du site dans `CONTACT_ORIGINS`.
-
-En local : ajouter `http://localhost:4200` à `CONTACT_ORIGINS`, puis `php -S localhost:8090 -t server/public`.
+En local, mettre ces réglages dans `.dev.vars` (ignoré par git), puis `pnpm build` et `pnpm dlx wrangler pages dev`. Avec les vrais réglages, les e-mails partent vraiment.

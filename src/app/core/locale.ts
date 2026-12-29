@@ -1,10 +1,9 @@
 import { isPlatformBrowser } from '@angular/common';
 import { DOCUMENT, inject, Injectable, PLATFORM_ID, signal } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
-import { environment } from '../../environments/environment';
 import en from '../content/en.json';
 
-const SITE = environment.site;
+const SITE = 'https://programease.com';
 
 export type Content = typeof en;
 export type Lang = 'en' | 'fr' | 'ar';
