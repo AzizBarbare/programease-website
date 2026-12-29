@@ -6,3 +6,6 @@ allowBuilds:
   esbuild: false
   lmdb: false
   msgpackr-extract: false
+
+# Même règle que Cloudflare (24 h) : un paquet trop récent est refusé ici, avant le push.
+minimumReleaseAge: 1440
