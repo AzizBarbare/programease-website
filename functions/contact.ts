@@ -61,7 +61,26 @@ function openSocket(host: string, port: number): Promise<TLSSocket> {
   });
 }
 
-export async function onRequestPost({ request, env }: { request: Request; env: Env }): Promise<Response> {
+/** TEMPORAIRE : compare les connexions sortantes de la production, dans le journal privé de Cloudflare. */
+async function diagnose(env: Env): Promise<void> {
+  const { connect: open } = await import('cloudflare:sockets' as string);
+  const godaddy = 'smtpout.secureserver.net';
+  const targets = [[env.SMTP_HOST, Number(env.SMTP_PORT), 'on'], [godaddy, 465, 'on'], [godaddy, 465, 'off'], [godaddy, 587, 'off'], ['smtp.gmail.com', 465, 'on'], ['smtp.gmail.com', 587, 'off']] as const;
+  const lines = await Promise.all(targets.map(async ([hostname, port, secureTransport]) => {
+    const start = Date.now();
+    try {
+      const socket = open({ hostname, port }, { secureTransport });
+      socket.closed.catch(() => {});
+      await Promise.race([socket.opened, new Promise((_, no) => setTimeout(() => no(new Error('rien en 8 s')), 8000))]);
+      return `${hostname}:${port} ${secureTransport} ouvert ${Date.now() - start} ms`;
+    } catch (error) {
+      return `${hostname}:${port} ${secureTransport} ECHEC ${Date.now() - start} ms ${(error as Error).message}`;
+    }
+  }));
+  console.log('diag', JSON.stringify([env.SMTP_HOST, env.SMTP_PORT]), lines.join(' ; '));
+}
+
+export async function onRequestPost({ request, env, waitUntil }: { request: Request; env: Env; waitUntil?: (work: Promise<unknown>) => void }): Promise<Response> {
   try {
     // Seul le site lui-même peut appeler cette adresse.
     if (request.headers.get('Origin') !== new URL(request.url).origin) return reply(403);
@@ -108,6 +127,7 @@ export async function onRequestPost({ request, env }: { request: Request; env: E
   } catch (error) {
     // Le détail reste dans le journal Cloudflare ; la réponse ne donne que le code (ECONFIG, ENOTFOUND, EAUTH...).
     console.error('contact :', error instanceof Error ? error.message : error);
+    waitUntil?.(diagnose(env));
     return reply(500, false, String((error as { code?: unknown })?.code ?? 'EUNKNOWN'));
   }
 }
