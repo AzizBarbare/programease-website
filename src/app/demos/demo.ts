@@ -16,9 +16,9 @@ type Key = (typeof KEYS)[number];
   template: `<section class="wrap grid items-start gap-x-[clamp(2rem,5vw,5rem)] gap-y-8 lap:grid-cols-[minmax(16rem,1fr)_minmax(0,2fr)]" id="demo">
     <div><h2>{{ t().demo.title }}</h2><p class="lead">{{ t().demo.sub }}</p></div>
     <div class="min-w-0"><div #window class="overflow-hidden rounded-2xl bg-frost" data-tilt>
-      <div class="flex overflow-x-auto bg-deep [scrollbar-width:none]" role="tablist" [attr.aria-label]="t().demo.tabs">
+      <div class="flex flex-wrap bg-deep" role="tablist" [attr.aria-label]="t().demo.tabs">
         @for (key of keys; track key) {
-          <button #tab class="min-h-14 flex-[1_0_auto] px-4 font-semibold text-[#f2fcfb] hover:bg-white/10 focus-visible:-outline-offset-4 focus-visible:outline-amber! aria-selected:bg-frost aria-selected:text-ink" type="button" role="tab"
+          <button #tab class="min-h-14 flex-auto px-2 sm:px-4 font-semibold text-[#f2fcfb] hover:bg-white/10 focus-visible:-outline-offset-4 focus-visible:outline-amber! aria-selected:bg-frost aria-selected:text-ink" type="button" role="tab"
             [id]="'tab-' + key" [attr.aria-controls]="'panel-' + key" [attr.aria-selected]="key === open()" [tabindex]="key === open() ? 0 : -1"
             (click)="select(key)" (keydown.arrowRight)="step($event, 1)" (keydown.arrowLeft)="step($event, -1)">{{ t().demo[key].name }}</button>
         }
