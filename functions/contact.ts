@@ -1,3 +1,4 @@
+import { connect, type TLSSocket } from 'node:tls';
 import { createTransport } from 'nodemailer';
 
 /** Reçoit le formulaire de démo et l'envoie par e-mail (Cloudflare Pages Functions, adresse `/contact`). */
@@ -50,6 +51,16 @@ async function allowed(env: Env, ip: string): Promise<boolean> {
   return true;
 }
 
+/** Connexion TLS directe (port 465), par nom : nodemailer se connecte par adresse IP, ce que Cloudflare refuse en TLS. */
+function openSocket(host: string, port: number): Promise<TLSSocket> {
+  return new Promise((resolve, reject) => {
+    const socket = connect({ host, port, servername: host }, () => { clearTimeout(timer); resolve(socket); });
+    const fail = (error: Error) => { clearTimeout(timer); socket.destroy(); reject(error); };
+    const timer = setTimeout(() => fail(Object.assign(new Error('serveur SMTP injoignable'), { code: 'ETIMEDOUT' })), 15_000);
+    socket.once('error', fail);
+  });
+}
+
 export async function onRequestPost({ request, env }: { request: Request; env: Env }): Promise<Response> {
   try {
     // Seul le site lui-même peut appeler cette adresse.
@@ -79,10 +90,11 @@ export async function onRequestPost({ request, env }: { request: Request; env: E
 
     const missing = (['CONTACT_TO', 'CONTACT_FROM', 'SMTP_HOST', 'SMTP_PORT', 'SMTP_USER', 'SMTP_PASSWORD'] as const).filter((key) => !env[key]);
     if (missing.length) throw Object.assign(new Error('variables absentes'), { code: `ECONFIG ${missing.join(' ')}` });
-    const port = Number(env.SMTP_PORT);
+    const connection = await openSocket(env.SMTP_HOST, Number(env.SMTP_PORT));
     const transport = createTransport({
-      host: env.SMTP_HOST, port, secure: port === 465, connectionTimeout: 15_000, greetingTimeout: 15_000, socketTimeout: 15_000,
-      requireTLS: port !== 465, auth: { user: env.SMTP_USER, pass: env.SMTP_PASSWORD },
+      host: env.SMTP_HOST, greetingTimeout: 15_000, socketTimeout: 15_000,
+      getSocket: (_options: unknown, done: (error: null, socket: object) => void) => done(null, { connection, secured: true }),
+      auth: { user: env.SMTP_USER, pass: env.SMTP_PASSWORD },
     });
     await transport.sendMail({
       from: { name: 'Site ProgramEase', address: env.CONTACT_FROM },
@@ -94,7 +106,7 @@ export async function onRequestPost({ request, env }: { request: Request; env: E
     });
     return reply(200, true);
   } catch (error) {
-    // Le détail reste dans le journal Cloudflare ; la réponse ne donne que le code (ECONFIG, EDNS, EAUTH...).
+    // Le détail reste dans le journal Cloudflare ; la réponse ne donne que le code (ECONFIG, ENOTFOUND, EAUTH...).
     console.error('contact :', error instanceof Error ? error.message : error);
     return reply(500, false, String((error as { code?: unknown })?.code ?? 'EUNKNOWN'));
   }

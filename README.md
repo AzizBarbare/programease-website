@@ -30,9 +30,9 @@ Le site est publié par Cloudflare Pages à chaque push sur `master` (commande `
 | --- | --- |
 | `CONTACT_TO`, `CONTACT_CC` | destinataires ; séparer plusieurs adresses par une virgule |
 | `CONTACT_FROM` | expéditeur, une adresse que le compte SMTP a le droit d'utiliser |
-| `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD` | compte d'envoi ; port 465 (TLS direct) ou 587 (STARTTLS) |
+| `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD` | compte d'envoi ; port 465 (TLS direct) uniquement |
 | `CONTACT_MAX_PER_IP`, `CONTACT_WINDOW_MINUTES`, `CONTACT_MAX_PER_DAY` | limites, facultatives : 5 par visiteur en 10 minutes, 100 par jour pour le site |
 
 Les envois sont comptés en mémoire et dans le cache de Cloudflare, sans base de données. Chaque centre Cloudflare compte de son côté : la limite est donc approximative.
 
-Un secret modifié ne s'applique qu'au déploiement suivant. En cas d'échec, la réponse de `/contact` donne un code : `ECONFIG` (variables absentes, nommées), `EDNS` (mauvais `SMTP_HOST`), `EAUTH` (mauvais identifiants).
+Un secret modifié ne s'applique qu'au déploiement suivant. En cas d'échec, la réponse de `/contact` donne un code : `ECONFIG` (variables absentes, nommées), `ENOTFOUND` ou `ETIMEDOUT` (mauvais `SMTP_HOST` ou `SMTP_PORT`), `EAUTH` (mauvais identifiants).
