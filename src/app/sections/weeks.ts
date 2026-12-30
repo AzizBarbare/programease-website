@@ -3,7 +3,7 @@ import { Locale } from '../core/locale';
 
 @Component({
   selector: 'app-weeks',
-  template: `<section class="wrap pt-[12svh] pb-[62svh] wide:py-[22svh]" id="weeks" data-form="slabs" data-scene="frost">
+  template: `<section class="wrap pt-[12svh] pb-[62svh] wide:py-[22svh]" id="weeks" data-form="launch" data-scene="frost">
     <div class="w-full max-wide:bg-page max-wide:py-4 wide:w-[min(46%,36rem)]">
       <h2>{{ t().weeks.title }}</h2>
       <ol class="relative mt-4 ps-9">

@@ -82,6 +82,12 @@
       "text": "DisputEase suit chaque rétrofacturation dans les procédures Mastercard, Visa et Amex, étape par étape et avant chaque échéance.",
       "in": "Rétrofacturations et réclamations pour fraude",
       "out": "Litiges résolus"
+    },
+    {
+      "title": "Les données deviennent des décisions",
+      "text": "Une fois rapprochées, vos transactions alimentent les indicateurs de DashEase : autorisations acceptées, taux d'acceptation, activité par canal. Vous voyez ce qui change et vous décidez sur des chiffres fiables.",
+      "in": "Transactions rapprochées",
+      "out": "Indicateurs clés (KPI) pour décider"
     }
   ],
   "io": {

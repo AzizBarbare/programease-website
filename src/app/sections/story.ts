@@ -2,12 +2,12 @@ import { Component, inject } from '@angular/core';
 import { Locale } from '../core/locale';
 import { Words } from '../ui/words';
 
-/** Ouverture, constat et les quatre étapes : le cube 3D se transforme derrière ces sections (`data-form`). */
+/** Ouverture, constat et les cinq étapes : une scène 3D par section défile derrière le texte (`data-form`). */
 @Component({
   selector: 'app-story',
   imports: [Words],
   template: `
-  <section class="hero wrap flex items-start pt-8 pb-[48svh] wide:min-h-[calc(100svh-4.4rem)] wide:items-center wide:pb-16" data-form="logo" data-scene="frost">
+  <section class="hero wrap flex items-start pt-8 pb-[48svh] wide:min-h-[calc(100svh-4.4rem)] wide:items-center wide:pb-16" data-form="globe" data-scene="frost">
     <div class="copy w-full wide:w-[min(48%,44rem)]">
       <h1><app-words [text]="t().hero.title" /></h1>
       <p class="lead max-w-[27em]" data-fade>{{ t().hero.sub }}</p>
@@ -21,7 +21,7 @@ import { Words } from '../ui/words';
     </div>
   </section>
 
-  <section class="wrap min-h-[150svh] max-wide:flex max-wide:items-end wide:min-h-[190svh]" data-form="chaos" data-scene="frost">
+  <section class="wrap min-h-[150svh] max-wide:flex max-wide:items-end wide:min-h-[190svh]" data-form="payment" data-scene="frost">
     <div class="w-full max-wide:bg-page max-wide:py-4 wide:sticky wide:top-[20svh] wide:w-[min(100%,38rem)]" data-assemble>
       <h2><app-words [text]="t().cracks.title" /></h2>
       <p class="lead" data-piece>{{ t().cracks.sub }}</p>
@@ -57,5 +57,5 @@ import { Words } from '../ui/words';
 })
 export class Story {
   protected readonly t = inject(Locale).t;
-  protected readonly forms = ['gate', 'lanes', 'ledger', 'maze'];
+  protected readonly forms = ['onboarding', 'binary', 'matching', 'maze', 'kpi'];
 }

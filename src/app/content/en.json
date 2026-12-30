@@ -82,6 +82,12 @@
       "text": "DisputEase follows each chargeback through the Mastercard, Visa and Amex procedures, step by step and before each deadline.",
       "in": "Chargebacks and fraud claims",
       "out": "Resolved disputes"
+    },
+    {
+      "title": "Data becomes decisions",
+      "text": "Once reconciled, your transactions feed the DashEase indicators: accepted authorizations, acceptance rate, activity by channel. You see what is changing and decide on figures you can trust.",
+      "in": "Reconciled transactions",
+      "out": "Key indicators (KPIs) to decide with"
     }
   ],
   "io": {

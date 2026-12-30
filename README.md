@@ -13,7 +13,7 @@ pnpm build    # site statique dans dist/website/browser
 | --- | --- |
 | `src/app/content/*.json` | tous les textes, mêmes clés dans les trois langues |
 | `src/styles.css` | couleurs et polices de la charte (`@theme`) |
-| `src/app/core/scene.ts` | cube 3D ; chaque section choisit sa forme avec `data-form` |
+| `src/app/core/scene.ts` | scène 3D ; chaque section choisit son modèle (`models.ts`) avec `data-form` |
 | `src/app/core/stage.ts` | effets de défilement, réunis dans `effects()` |
 | `src/app/demos/` | démos interactives (données fictives) |
 | `functions/contact.ts` | envoi du formulaire par e-mail (fonction Cloudflare) |

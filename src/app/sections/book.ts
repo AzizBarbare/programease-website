@@ -9,7 +9,7 @@ type Status = 'idle' | 'sending' | 'ok' | 'ko' | 'busy';
 @Component({
   selector: 'app-book',
   imports: [FormField, Words],
-  template: `<section class="wrap pt-[58svh] pb-[4svh] wide:pt-[7svh]" id="book" data-form="cube" data-scene="deep">
+  template: `<section class="wrap pt-[58svh] pb-[4svh] wide:pt-[7svh]" id="book" data-form="support" data-scene="deep">
     <div class="w-full max-wide:bg-page max-wide:py-4 wide:w-[min(50%,38rem)]" data-assemble>
       <h2><app-words [text]="t().cta.title" /></h2>
       <p class="lead">{{ t().cta.sub }}</p>

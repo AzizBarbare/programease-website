@@ -82,7 +82,7 @@ export class Stage {
 
     // Ouverture : les mots montent un à un…
     gsap.from('.hero .mask > span', { yPercent: 115, duration: 1, ease: 'power4.out', stagger: 0.07 });
-    // … puis le titre se disloque avec le cube quand on descend.
+    // … puis le titre se disloque quand on descend.
     const hero = document.querySelector('.hero')!;
     all('.hero .mask').forEach((word, i) => gsap.to(word, {
       x: scatter(i + 1, 170), y: () => -innerHeight * (0.12 + 0.1 * (i % 3)), rotation: scatter(i + 3, 24), autoAlpha: 0, ease: 'power1.in', scrollTrigger: scrub(hero, 'top top', 'bottom 35%'),
@@ -116,8 +116,8 @@ export class Stage {
       const cards = all('[data-card]');
       cards.slice(0, -1).forEach((card, i) => gsap.to(card.firstElementChild, { scale: 0.9 + i * 0.02, y: -18, ease: 'none', scrollTrigger: scrub(cards[i + 1], 'top 85%', 'top 20%', true) }));
     });
-    // Les petits cubes de chaque carte tombent en place.
-    all('[data-card]').forEach((card) => gsap.from(all('[data-cube]', card), { y: -140, opacity: 0, stagger: 0.06, ease: 'power2.out', scrollTrigger: scrub(card, 'top 85%', 'top 25%') }));
+    // Les éléments du pictogramme de chaque carte tombent en place.
+    all('[data-card]').forEach((card) => gsap.from(all('[data-part]', card), { y: -140, opacity: 0, stagger: 0.06, ease: 'power2.out', scrollTrigger: scrub(card, 'top 85%', 'top 25%') }));
 
     // Comparatif : l'ancienne façon se raye, la nouvelle se dévoile.
     const from = document.documentElement.dir === 'rtl' ? 'inset(0 0 0 100%)' : 'inset(0 100% 0 0)';
