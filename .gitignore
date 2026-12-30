@@ -47,3 +47,7 @@ Thumbs.db
 /server/.env
 .dev.vars
 .wrangler/
+.env*
+
+# Signatures : numéros de téléphone, dépôt public
+/brand/signature/
