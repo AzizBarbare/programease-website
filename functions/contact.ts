@@ -1,4 +1,4 @@
-import { connect, type TLSSocket } from 'node:tls';
+import { Duplex } from 'node:stream';
 import { createTransport } from 'nodemailer';
 
 /** Reçoit le formulaire de démo et l'envoie par e-mail (Cloudflare Pages Functions, adresse `/contact`). */
@@ -51,36 +51,34 @@ async function allowed(env: Env, ip: string): Promise<boolean> {
   return true;
 }
 
-/** Connexion TLS directe (port 465), par nom : nodemailer se connecte par adresse IP, ce que Cloudflare refuse en TLS. */
-function openSocket(host: string, port: number): Promise<TLSSocket> {
-  return new Promise((resolve, reject) => {
-    const socket = connect({ host, port, servername: host }, () => { clearTimeout(timer); resolve(socket); });
-    const fail = (error: Error) => { clearTimeout(timer); socket.destroy(); reject(error); };
-    const timer = setTimeout(() => fail(Object.assign(new Error('serveur SMTP injoignable'), { code: 'ETIMEDOUT' })), 15_000);
-    socket.once('error', fail);
+/** Abandonne au bout de 15 secondes : le visiteur a toujours une réponse. */
+function within<T>(work: Promise<T>): Promise<T> {
+  let timer: ReturnType<typeof setTimeout>;
+  const late = new Promise<never>((_, reject) => {
+    timer = setTimeout(() => reject(Object.assign(new Error('serveur SMTP sans réponse'), { code: 'ETIMEDOUT' })), 15_000);
   });
+  return Promise.race([work, late]).finally(() => clearTimeout(timer));
 }
 
-/** TEMPORAIRE : compare les connexions sortantes de la production, dans le journal privé de Cloudflare. */
-async function diagnose(env: Env): Promise<void> {
-  const { connect: open } = await import('cloudflare:sockets' as string);
-  const godaddy = 'smtpout.secureserver.net';
-  const targets = [[env.SMTP_HOST, Number(env.SMTP_PORT), 'on'], [godaddy, 465, 'on'], [godaddy, 465, 'off'], [godaddy, 587, 'off'], ['smtp.gmail.com', 465, 'on'], ['smtp.gmail.com', 587, 'off']] as const;
-  const lines = await Promise.all(targets.map(async ([hostname, port, secureTransport]) => {
-    const start = Date.now();
-    try {
-      const socket = open({ hostname, port }, { secureTransport });
-      socket.closed.catch(() => {});
-      await Promise.race([socket.opened, new Promise((_, no) => setTimeout(() => no(new Error('rien en 8 s')), 8000))]);
-      return `${hostname}:${port} ${secureTransport} ouvert ${Date.now() - start} ms`;
-    } catch (error) {
-      return `${hostname}:${port} ${secureTransport} ECHEC ${Date.now() - start} ms ${(error as Error).message}`;
-    }
-  }));
-  console.log('diag', JSON.stringify([env.SMTP_HOST, env.SMTP_PORT]), lines.join(' ; '));
+/**
+ * Connexion TLS directe (port 465) avec les sockets de Cloudflare : `node:tls`, utilisé par nodemailer, reste bloqué en production.
+ * Nodemailer attend un socket Node : on lui présente un flux avec les méthodes qu'il appelle.
+ */
+async function openSocket(hostname: string, port: number): Promise<Duplex> {
+  const { connect } = await import('cloudflare:sockets' as string);
+  const socket = connect({ hostname, port }, { secureTransport: 'on' });
+  socket.closed.catch(() => {});
+  try {
+    await within(socket.opened);
+  } catch (error) {
+    void socket.close().catch(() => {});
+    throw Object.assign(error as Error, { code: (error as { code?: string }).code ?? 'ESOCKET' });
+  }
+  const stream = Duplex.fromWeb({ readable: socket.readable, writable: socket.writable });
+  return Object.assign(stream, { setTimeout: () => stream, setKeepAlive: () => stream, setNoDelay: () => stream });
 }
 
-export async function onRequestPost({ request, env, waitUntil }: { request: Request; env: Env; waitUntil?: (work: Promise<unknown>) => void }): Promise<Response> {
+export async function onRequestPost({ request, env }: { request: Request; env: Env }): Promise<Response> {
   try {
     // Seul le site lui-même peut appeler cette adresse.
     if (request.headers.get('Origin') !== new URL(request.url).origin) return reply(403);
@@ -111,23 +109,22 @@ export async function onRequestPost({ request, env, waitUntil }: { request: Requ
     if (missing.length) throw Object.assign(new Error('variables absentes'), { code: `ECONFIG ${missing.join(' ')}` });
     const connection = await openSocket(env.SMTP_HOST, Number(env.SMTP_PORT));
     const transport = createTransport({
-      host: env.SMTP_HOST, greetingTimeout: 15_000, socketTimeout: 15_000,
+      host: env.SMTP_HOST,
       getSocket: (_options: unknown, done: (error: null, socket: object) => void) => done(null, { connection, secured: true }),
       auth: { user: env.SMTP_USER, pass: env.SMTP_PASSWORD },
     });
-    await transport.sendMail({
+    await within(transport.sendMail({
       from: { name: 'Site ProgramEase', address: env.CONTACT_FROM },
       to: env.CONTACT_TO,
       cc: env.CONTACT_CC,
       replyTo: { name, address: email },
       subject: `Demande de démo - ${name}`,
       text: `Nom : ${name}\nE-mail : ${email}\nEntreprise : ${company || 'non indiquée'}\n\n${message}\n`,
-    });
+    }));
     return reply(200, true);
   } catch (error) {
-    // Le détail reste dans le journal Cloudflare ; la réponse ne donne que le code (ECONFIG, ENOTFOUND, EAUTH...).
+    // Le détail reste dans le journal Cloudflare ; la réponse ne donne que le code (ECONFIG, ESOCKET, EAUTH...).
     console.error('contact :', error instanceof Error ? error.message : error);
-    waitUntil?.(diagnose(env));
     return reply(500, false, String((error as { code?: unknown })?.code ?? 'EUNKNOWN'));
   }
 }

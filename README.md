@@ -35,4 +35,4 @@ Le site est publié par Cloudflare Pages à chaque push sur `master` (commande `
 
 Les envois sont comptés en mémoire et dans le cache de Cloudflare, sans base de données. Chaque centre Cloudflare compte de son côté : la limite est donc approximative.
 
-Un secret modifié ne s'applique qu'au déploiement suivant. En cas d'échec, la réponse de `/contact` donne un code : `ECONFIG` (variables absentes, nommées), `ENOTFOUND` ou `ETIMEDOUT` (mauvais `SMTP_HOST` ou `SMTP_PORT`), `EAUTH` (mauvais identifiants).
+Un secret modifié ne s'applique qu'au déploiement suivant. En cas d'échec, la réponse de `/contact` donne un code : `ECONFIG` (variables absentes, nommées), `ESOCKET` ou `ETIMEDOUT` (mauvais `SMTP_HOST` ou `SMTP_PORT`), `EAUTH` (mauvais identifiants).
